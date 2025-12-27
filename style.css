@@ -1,0 +1,84 @@
+/* ===== Thèmes clair / sombre ===== */
+:root {
+    --bg-color: #fdf6e3;
+    --text-color: #222222;
+    --card-bg: linear-gradient(135deg, #ffecd2, #fcb69f);
+    --card-hover: linear-gradient(135deg, #f6d365, #fda085);
+    --shadow-color: rgba(0,0,0,0.2);
+}
+
+body.dark-theme {
+    --bg-color: #1e1e2f;
+    --text-color: #ffffff;
+    --card-bg: linear-gradient(135deg, #3a3a5e, #5e5e8a);
+    --card-hover: linear-gradient(135deg, #5e5e8a, #7e7eb8);
+    --shadow-color: rgba(0,0,0,0.5);
+}
+
+/* ===== Styles globaux ===== */
+body {
+   background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 30px;
+    transition: background-color 0.5s, color 0.5s;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+/* ===== Switch Thème ===== */
+.theme-switcher {
+    position: absolute;
+    right: -48px;
+    width: 82px;
+    height: 39px;
+    background: #ccc;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+}
+
+.theme-switcher .switch {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+/* Déplacer la boule selon le thème */
+body.dark-theme .theme-switcher .switch {
+    transform: translateX(45px);
+}
+
+/* Changer l’icône dans le switch selon le thème */
+body.dark-theme .theme-switcher .switch .icon {
+    content: '😴';
+}
+
+body:not(.dark-theme) .theme-switcher .switch .icon {
+    content: '🤪';
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
